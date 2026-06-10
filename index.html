@@ -1,0 +1,638 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Porto &amp; Lisbon Honeymoon</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3d76">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Honeymoon">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#21303b; --ink-soft:#5b6b76;
+    --cream:#f7efe1; --cream-2:#fdf8ef; --card:#ffffff;
+    --cobalt:#1f3d76; --cobalt-2:#2b528f; --azul:#3a6ea5;
+    --terra:#c4623a; --terra-soft:#e8a679; --gold:#d4a23c;
+    --green:#2f8f6b; --red:#c0492f; --line:#ece1cd;
+    --shadow:0 6px 22px rgba(31,61,118,.10); --shadow-lg:0 14px 40px rgba(31,61,118,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(120% 70% at 50% -10%, #fffdf8 0%, var(--cream) 55%, #f1e6d2 100%);
+    min-height:100vh;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:460px;margin:0 auto;padding:0 16px 124px;position:relative}
+  a{color:inherit;text-decoration:none}
+
+  header.top{padding:26px 2px 12px;position:relative}
+  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:700}
+  header.top h1{font-family:'Fraunces',serif;font-weight:600;font-size:30px;line-height:1.04;margin:6px 0 4px;color:var(--cobalt);font-variation-settings:'opsz' 144;}
+  .sub{font-size:13.5px;color:var(--ink-soft);font-weight:500}
+  .tilebar{height:8px;border-radius:6px;margin-top:14px;
+    background:repeating-linear-gradient(45deg,var(--cobalt) 0 7px,var(--azul) 7px 14px,var(--gold) 14px 21px,var(--terra) 21px 28px);opacity:.85}
+
+  .view{display:none;animation:fade .4s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .wallet{margin-top:18px;border-radius:22px;padding:22px 22px 20px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(150deg,var(--cobalt) 0%,#21458a 55%,#26365f 100%);box-shadow:var(--shadow-lg);}
+  .wallet::before{content:"";position:absolute;inset:0;opacity:.13;
+    background-image:radial-gradient(circle at 18% 22%,#fff 1.5px,transparent 2px),radial-gradient(circle at 68% 78%,#fff 1.5px,transparent 2px);background-size:42px 42px;}
+  .wallet .chip{position:absolute;top:20px;right:20px;width:34px;height:26px;border-radius:6px;
+    background:linear-gradient(135deg,var(--gold),#f0cf86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+  .wallet .wl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#f0cf86}
+  .wallet .balance{font-family:'Fraunces',serif;font-variation-settings:'opsz' 144;font-weight:600;font-size:46px;line-height:1;margin:8px 0 2px;letter-spacing:-1px}
+  .wallet .bsub{font-size:13px;color:#cdd9ef;font-weight:500}
+  .bar{height:9px;border-radius:9px;background:rgba(255,255,255,.18);margin:16px 0 8px;overflow:hidden}
+  .bar > i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--terra-soft));transition:width .5s ease}
+  .wallet .legend{display:flex;justify-content:space-between;font-size:12.5px;color:#dde6f6;font-weight:500}
+  .overspent .bar > i{background:linear-gradient(90deg,#f0a48a,#e9603f)}
+
+  .card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin-top:16px;border:1px solid rgba(236,225,205,.7)}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:0 0 2px;color:var(--cobalt)}
+  .card .h-note{font-size:12.5px;color:var(--ink-soft);margin-bottom:12px}
+
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .stat{background:var(--cream-2);border-radius:14px;padding:13px 14px;border:1px solid var(--line)}
+  .stat .lbl{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  .stat .val{font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:var(--ink);margin-top:3px;font-variation-settings:'opsz' 90}
+  .stat.accent{background:linear-gradient(140deg,#fbeede,#f7e3c6);border-color:#efd9b3}
+  .stat.accent .val{color:var(--terra)}
+
+  .rowline{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .rowline:last-child{border-bottom:none}
+  .rowline .nm{color:var(--ink);font-weight:500}
+  .rowline .nm small{display:block;color:var(--ink-soft);font-weight:500;font-size:11.5px;margin-top:1px}
+  .rowline .amt{font-family:'Fraunces',serif;font-weight:600;font-variation-settings:'opsz' 60;white-space:nowrap}
+
+  .catbar{margin:13px 0}
+  .catbar .top{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px}
+  .catbar .top .r{color:var(--ink-soft);font-weight:500}
+  .catbar .track{height:7px;border-radius:7px;background:var(--cream);overflow:hidden}
+  .catbar .track > i{display:block;height:100%;border-radius:7px;transition:width .5s ease}
+
+  .alert{margin-top:16px;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;
+    background:linear-gradient(135deg,#fff3e8,#ffe6d2);border:1px solid #f3c79b;box-shadow:var(--shadow)}
+  .alert .ic{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  .alert .tx{font-size:13px;color:#7a3d22;font-weight:500;line-height:1.4}
+  .alert .tx b{color:var(--terra);font-weight:700}
+
+  .field{margin-top:14px}
+  .field label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
+  .amtrow{display:flex;gap:8px;margin-top:7px}
+  .curtoggle{display:flex;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);flex:0 0 auto}
+  .curtoggle button{border:none;background:#fff;padding:0 14px;font-family:'Hanken Grotesk';font-weight:700;font-size:15px;color:var(--ink-soft);cursor:pointer}
+  .curtoggle button.on{background:var(--cobalt);color:#fff}
+  input.amt-in,input.txt-in,select.sel-in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;
+    font-family:'Hanken Grotesk';color:var(--ink);background:#fff;font-weight:500;outline:none}
+  input.amt-in{font-family:'Fraunces',serif;font-weight:600;font-size:20px}
+  input:focus,select:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(58,110,165,.14)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip-sel{padding:9px 13px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer;font-family:'Hanken Grotesk'}
+  .chip-sel.on{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+  .chip-sel.shop.on{background:var(--terra);border-color:var(--terra)}
+  .btn{width:100%;margin-top:18px;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;
+    font-family:'Hanken Grotesk';color:#fff;background:linear-gradient(135deg,var(--cobalt),var(--azul));cursor:pointer;box-shadow:var(--shadow);transition:transform .12s ease}
+  .btn:active{transform:scale(.98)}
+  .conv{font-size:12px;color:var(--ink-soft);margin-top:6px;font-weight:500;min-height:15px}
+
+  .daygroup{margin-top:18px}
+  .daygroup .dlabel{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--azul);margin:0 2px 8px;display:flex;justify-content:space-between}
+  .daygroup .dlabel span{color:var(--ink-soft);font-weight:600}
+  .exp{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 2px 8px rgba(31,61,118,.05)}
+  .exp .dot{width:38px;height:38px;border-radius:11px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .exp .mid{flex:1;min-width:0}
+  .exp .mid .c{font-weight:600;font-size:14.5px}
+  .exp .mid .n{font-size:12px;color:var(--ink-soft);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .exp .ramt{font-family:'Fraunces',serif;font-weight:600;font-size:16px;white-space:nowrap}
+  .exp .ramt small{display:block;text-align:right;font-family:'Hanken Grotesk';font-size:10.5px;color:var(--ink-soft);font-weight:500}
+  .exp .del{flex:0 0 auto;border:none;background:none;color:#cdbfa6;font-size:20px;cursor:pointer;padding:0 2px;line-height:1}
+  .empty{text-align:center;color:var(--ink-soft);padding:30px 10px;font-size:14px}
+  .empty .big{font-size:34px;margin-bottom:8px}
+
+  .day{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .day .dhead{display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer}
+  .day .dt{flex:0 0 auto;text-align:center;min-width:46px}
+  .day .dt .dow{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+  .day .dt .dn{font-family:'Fraunces',serif;font-weight:600;font-size:24px;line-height:1;color:var(--cobalt)}
+  .day .dmid{flex:1;min-width:0}
+  .day .dmid .city{font-weight:700;font-size:15px}
+  .day .dmid .lodge{font-size:12px;color:var(--ink-soft);font-weight:500}
+  .day .caret{color:#c3b69e;transition:transform .25s ease;flex:0 0 auto}
+  .day.open .caret{transform:rotate(180deg)}
+  .day .body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .day.open .body{max-height:520px}
+  .day .body .inner{padding:0 16px 16px;border-top:1px solid var(--line)}
+  .day .plan{font-size:13.5px;line-height:1.5;color:var(--ink);margin:13px 0 12px}
+  .day .booked{display:flex;gap:10px;align-items:flex-start;background:var(--cream-2);border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.4}
+  .day .booked .bi{font-size:15px;flex:0 0 auto}
+  .day .maplink{display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:12.5px;font-weight:700;color:var(--azul)}
+  .day .maplink svg{width:15px;height:15px}
+
+  .badge{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:7px;white-space:nowrap}
+  .b-booked{background:#e4f1ea;color:var(--green)}
+  .b-tobook{background:#fbe4dc;color:var(--red)}
+  .b-walk{background:#eef0f4;color:var(--azul)}
+
+  .trk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;box-shadow:0 2px 8px rgba(31,61,118,.05)}
+  .trk.urgent{border-color:#eab38f;background:linear-gradient(135deg,#fff6ee,#ffeede)}
+  .trk .l1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .trk .it{font-weight:700;font-size:14px}
+  .trk .meta{font-size:12px;color:var(--ink-soft);margin-top:5px;font-weight:500;line-height:1.4}
+  .trk .l3{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12.5px}
+  .trk .cost{font-family:'Fraunces',serif;font-weight:600}
+  .trk .dl{color:var(--red);font-weight:700}
+
+  .editlink{display:inline-block;margin-top:14px;font-size:12.5px;color:var(--azul);font-weight:600;text-decoration:underline;cursor:pointer}
+  .editbox{margin-top:10px;display:none}
+  .editbox.show{display:block}
+  .editbox .er{display:flex;align-items:center;gap:10px;margin-top:9px}
+  .editbox .er label{flex:1;font-size:13px;font-weight:600}
+  .editbox .er input{width:120px;font-family:'Fraunces',serif;font-weight:600;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;text-align:right}
+
+  .secttl{font-family:'Fraunces',serif;font-weight:600;font-size:17px;color:var(--cobalt);margin:26px 2px 2px}
+  .secsub{font-size:12.5px;color:var(--ink-soft);margin:2px 2px 0;font-weight:500}
+  .loghead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .syncbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;color:var(--cobalt);
+    font-family:'Hanken Grotesk';font-weight:700;font-size:13px;padding:9px 13px;border-radius:11px;cursor:pointer;margin-bottom:2px}
+  .syncbtn:active{transform:scale(.96)}
+  .syncbtn svg{width:15px;height:15px}
+  .syncbtn.spin svg{animation:spin .7s linear}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sharednote{margin-top:13px;font-size:12px;line-height:1.45;color:#5a6e4a;background:linear-gradient(135deg,#eef5e8,#e3efd6);
+    border:1px solid #cfe1bc;border-radius:12px;padding:11px 13px;font-weight:500}
+  .sharednote b{color:var(--green);font-weight:700}
+
+  .pcard{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:13px;box-shadow:var(--shadow);transition:transform .12s ease}
+  .pcard:active{transform:scale(.985)}
+  .pphoto{position:relative;width:100%;height:166px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .pphoto .pemoji{font-size:52px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.25));opacity:.92}
+  .pphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pphoto .glow{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.42));z-index:2}
+  .pphoto .ptag{position:absolute;left:12px;bottom:10px;z-index:3;color:#fff;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .pbody{padding:13px 15px 14px}
+  .pname{font-family:'Fraunces',serif;font-weight:600;font-size:18px;color:var(--ink);line-height:1.1}
+  .pwhen{font-size:12px;color:var(--terra);font-weight:700;margin-top:3px}
+  .paddr{display:flex;align-items:flex-start;gap:7px;margin-top:10px;font-size:12.5px;color:var(--ink-soft);font-weight:500;line-height:1.4}
+  .paddr svg{width:14px;height:14px;flex:0 0 auto;margin-top:1px;color:var(--azul)}
+  .pmaps{display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--azul)}
+  .pmaps svg{width:14px;height:14px}
+  .pphoto.flat{height:104px}
+  .pinfo{margin-top:12px;border-top:1px solid var(--line);padding-top:11px}
+  .iconf{display:inline-flex;align-items:center;gap:6px;background:var(--cobalt);color:#fff;font-weight:700;font-size:12px;letter-spacing:.03em;padding:6px 11px;border-radius:9px;margin-bottom:9px;font-family:'Hanken Grotesk'}
+  .iconf small{font-weight:600;opacity:.7;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+  .irow{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;padding:3.5px 0;line-height:1.4}
+  .irow .ik{color:var(--ink-soft);font-weight:600;flex:0 0 auto}
+  .irow .iv{color:var(--ink);font-weight:600;text-align:right}
+
+  nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,253,248,.92);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+  nav.tabs .inner{max-width:460px;width:100%;display:flex}
+  nav.tabs button{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:6px 0;color:var(--ink-soft);font-family:'Hanken Grotesk';font-size:10.5px;font-weight:700;cursor:pointer;letter-spacing:.01em}
+  nav.tabs button svg{width:23px;height:23px;stroke-width:1.9}
+  nav.tabs button.on{color:var(--cobalt)}
+  nav.tabs button.on svg{stroke:var(--cobalt)}
+  .fab-note{font-size:11px;color:var(--ink-soft);text-align:center;margin-top:10px;font-weight:500}
+  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;
+    background:var(--cobalt);color:#fff;padding:11px 20px;border-radius:30px;font-size:13.5px;font-weight:600;
+    box-shadow:var(--shadow-lg);transition:all .3s ease;z-index:60;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">Honeymoon · Jun 18–27, 2026</div>
+    <h1>Porto &amp; Lisbon</h1>
+    <div class="sub">9 nights · Porto → Lisbon → Porto</div>
+    <div class="tilebar"></div>
+  </header>
+
+  <section id="view-wallet" class="view active">
+    <div id="walletCard" class="wallet">
+      <div class="chip"></div>
+      <div class="wl">Shopping Account</div>
+      <div class="balance" id="shopBal">$863</div>
+      <div class="bsub" id="shopSub">Your buffer for souvenirs &amp; extras</div>
+      <div class="bar"><i id="shopBar" style="width:0%"></i></div>
+      <div class="legend"><span id="shopSpent">$0 spent</span><span id="shopTot">of $863</span></div>
+    </div>
+
+    <div id="lelloAlert" class="alert">
+      <div class="ic">!</div>
+      <div class="tx"><b>Livraria Lello</b> — buy your ticket about a week ahead, by <b>~Jun 14</b>. São Jorge Castle &amp; Carmo Convent still need booking too. See the Itinerary tab.</div>
+    </div>
+
+    <div class="card">
+      <h2>Trip budget</h2>
+      <div class="h-note" id="budgetNote">Total ceiling of $9,500</div>
+      <div class="stat-grid">
+        <div class="stat"><div class="lbl">Prepaid</div><div class="val" id="stPrepaid">$6,565</div></div>
+        <div class="stat"><div class="lbl">Logged on trip</div><div class="val" id="stLogged">$0</div></div>
+        <div class="stat accent"><div class="lbl">Still available</div><div class="val" id="stAvail">$2,935</div></div>
+        <div class="stat"><div class="lbl">Total spent</div><div class="val" id="stSpent">$6,565</div></div>
+      </div>
+      <div class="bar" style="background:var(--cream);margin:16px 0 6px"><i id="totBar" style="width:0%;background:linear-gradient(90deg,var(--cobalt),var(--azul))"></i></div>
+      <div class="legend" style="color:var(--ink-soft)"><span id="totLeft">$6,565 of $9,500</span><span id="totPct">69%</span></div>
+      <span class="editlink" id="editToggle">Edit budgets</span>
+      <div class="editbox" id="editBox">
+        <div class="er"><label>Total trip budget</label><input type="number" id="inTotal" inputmode="decimal"></div>
+        <div class="er"><label>Shopping account</label><input type="number" id="inShop" inputmode="decimal"></div>
+        <button class="btn" id="saveBudgets" style="margin-top:14px">Save</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Where it's going</h2>
+      <div class="h-note">Logged spending by category (live)</div>
+      <div id="catBars"></div>
+    </div>
+
+    <div class="card">
+      <h2>Prepaid &amp; locked in</h2>
+      <div class="h-note">Already paid before departure</div>
+      <div id="prepaidList"></div>
+    </div>
+    <div class="fab-note">Switch to the Spend tab to log an expense →</div>
+  </section>
+
+  <section id="view-spend" class="view">
+    <div class="card">
+      <h2>Log an expense</h2>
+      <div class="h-note">Enter in euros (auto-converts) or dollars</div>
+      <div class="field">
+        <label>Amount</label>
+        <div class="amtrow">
+          <div class="curtoggle">
+            <button id="curEUR" class="on" data-cur="EUR">€</button>
+            <button id="curUSD" data-cur="USD">$</button>
+          </div>
+          <input class="amt-in" id="inAmt" inputmode="decimal" placeholder="0.00">
+        </div>
+        <div class="conv" id="convNote"></div>
+      </div>
+      <div class="field"><label>Category</label><div class="chips" id="catChips"></div></div>
+      <div class="field"><label>Day</label><select class="sel-in" id="inDay"></select></div>
+      <div class="field">
+        <label>Note <span style="font-weight:500;text-transform:none;color:var(--ink-soft)">(optional)</span></label>
+        <input class="txt-in" id="inNote" placeholder="e.g. pastéis de nata at Manteigaria">
+      </div>
+      <button class="btn" id="addBtn">Add expense</button>
+      <div class="sharednote">📵 Works offline · saved on <b>this phone only</b>. Your log lives on this device — no internet needed.</div>
+    </div>
+    <h3 class="secttl">Spending log</h3>
+    <div class="secsub" id="logSummary">Nothing logged yet</div>
+    <div id="expList"></div>
+  </section>
+
+  <section id="view-trip" class="view">
+    <h3 class="secttl" style="margin-top:18px">Day by day</h3>
+    <div class="secsub">Tap any day to expand the plan</div>
+    <div id="dayList"></div>
+    <h3 class="secttl">Bookings &amp; tickets</h3>
+    <div class="secsub">Still-to-book items are flagged in orange</div>
+    <div id="trackList"></div>
+    <div class="card" style="margin-top:18px">
+      <h2>Meal cost guide</h2>
+      <div class="h-note">Typical cost for two</div>
+      <div id="mealList"></div>
+    </div>
+  </section>
+
+  <section id="view-places" class="view">
+    <h3 class="secttl" style="margin-top:18px">Getting there</h3>
+    <div class="secsub">Flights &amp; trains — confirmations on file</div>
+    <div id="travelList"></div>
+
+    <h3 class="secttl">Where you're staying</h3>
+    <div class="secsub">Tap a card to open it in Maps</div>
+    <div id="staysList"></div>
+
+    <h3 class="secttl">Sights &amp; visits</h3>
+    <div class="secsub">Photos, addresses &amp; directions</div>
+    <div id="sightsList"></div>
+
+    <h3 class="secttl">Dining</h3>
+    <div class="secsub">Tap for photos &amp; map</div>
+    <div id="dineList"></div>
+
+    <h3 class="secttl">On the water</h3>
+    <div id="expList2"></div>
+  </section>
+</div>
+
+<nav class="tabs"><div class="inner">
+  <button class="on" data-tab="wallet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="17" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+    Wallet
+  </button>
+  <button data-tab="spend">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+    Spend
+  </button>
+  <button data-tab="trip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M8 3v4M16 3v4"/></svg>
+    Itinerary
+  </button>
+  <button data-tab="places">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+    Places
+  </button>
+</div></nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const FX = 1.16;
+const CATS = [
+  {key:'Food & Coffee', emoji:'🥐', color:'#c4623a'},
+  {key:'Transport',     emoji:'🚇', color:'#3a6ea5'},
+  {key:'Attractions',   emoji:'🎟️', color:'#2f8f6b'},
+  {key:'Shopping',      emoji:'🛍️', color:'#d4a23c'},
+  {key:'Other',         emoji:'✨', color:'#8a6fb0'},
+];
+const catMeta = k => CATS.find(c=>c.key===k) || CATS[4];
+
+const PREPAID = [
+  {name:'Air Canada flights', amt:2378.54, sub:''},
+  {name:'Porto Airbnb — Foz do Douro', amt:1754.21, sub:''},
+  {name:'The Verse — Lisbon', amt:1942.05, sub:'€1,673.60'},
+  {name:'Torel Saboaria — Porto', amt:290.32, sub:'€250.19'},
+  {name:'Drift Hotel — Nashville', amt:199.98, sub:''},
+];
+const PREPAID_TOTAL = PREPAID.reduce((s,p)=>s+p.amt,0);
+
+const PLACES = [
+  {id:'flights',grp:'travel',emoji:'✈️',name:'Air Canada Flights',conf:'AN4LA8',nomap:true,
+    info:[['Out','BNA → OPO · Wed Jun 17, 10:25 → arr Jun 18, 07:00 (+1)'],['Return','OPO → BNA · Sat Jun 27, 11:20 → 20:52'],['Under','Ethan Jones']]},
+  {id:'trains',grp:'travel',emoji:'🚆',name:'Intercidades Trains · 1st Class',nomap:true,
+    info:[['To Lisbon','Jun 22 · IC722 14:45 · Coach 11 / Seat 34'],['To Porto','Jun 26 · IC523 15:30 · Coach 11 / Seat 25'],['Fare','Tracker showed €50 — worth verifying']]},
+
+  {id:'airbnb',grp:'stay',emoji:'🏠',name:'Casa dos Olivais',when:'Jun 18–22 · your Porto base',address:'Rua dos Olivais 64, 4150-131 Porto',
+    info:[['Host','Afonso (via Airbnb)'],['Dates','Jun 18–22, 2026 · 2 guests'],['Type','Entire home · 2 beds · 1 bath'],['Cancel','Partial refund before Jun 11 · then non-refundable']]},
+  {id:'verse',grp:'stay',emoji:'🛏️',name:'The Verse',when:'Jun 22–26 · Lisbon',address:'R. de S. Bento 39, 1200-109 Lisboa',pid:'ChIJ7278dK01GQ0RfdoPQxPRpPg',
+    info:[['Dates','Jun 22–26, 2026 · 4 nights'],['Room','Superior Apt w/ Balcony · 2 adults'],['Times','In 3:00 PM · Out 11:00 AM'],['Plan','Bed & Breakfast'],['Total','€1,673.60 (taxes incl.)']]},
+  {id:'torel',grp:'stay',emoji:'🛏️',name:'Torel Saboaria',when:'Jun 26 · last night, Porto',address:'R. do Bonjardim 564, 4000-118 Porto',pid:'ChIJzdfpzPtkJA0RE-4sr3nv8iI',conf:'85743',
+    info:[['Dates','Jun 26 (3 PM) → Jun 27 (12 PM)'],['Room','Classic · 2 adults · Breakfast incl.'],['Total','€244.19 · non-refundable, prepaid'],['Under','Ethan Jones']]},
+  {id:'drift',grp:'stay',emoji:'☕',name:'Drift Nashville',when:'Jun 16–17 · night before your flight',address:'10 Interstate Dr, Nashville, TN 37213',pid:'ChIJhwYJXz1nZIgRC9R2n__Ka5A',conf:'125694',
+    info:[['Dates','Jun 16–17, 2026'],['Room','Standard King'],['Total','$169.15'],['On-site','Dawn café & market']]},
+
+  {id:'lello',grp:'sight',emoji:'📚',name:'Livraria Lello',when:'Jun 21 · ticket by ~Jun 14',address:'R. das Carmelitas 144, 4050-161 Porto',pid:'ChIJd5pejOJkJA0RT-Sh6F5ACH8',photo:'Livraria Lello & Irmão, Porto, Portugal.jpg'},
+  {id:'saobento',grp:'sight',emoji:'🚉',name:'São Bento Station',when:'Jun 20 · 20,000 azulejos',address:'Praça de Almeida Garrett, 4000-069 Porto',pid:'ChIJR_lvdeRkJA0RPneoSR6STxI',photo:'Great hall of São Bento train station, Porto.JPG'},
+  {id:'clerigos',grp:'sight',emoji:'🗼',name:'Torre dos Clérigos',when:'Jun 20 · 240 steps up',address:'R. de São Filipe de Nery, 4050-546 Porto',pid:'ChIJSdbOUeJkJA0RIXwSJxPFXkI',photo:'Torre de los Clérigos, Oporto, Portugal, 2012-05-09, DD 01.JPG'},
+  {id:'almas',grp:'sight',emoji:'⛪',name:'Capela das Almas',when:'Jun 20 · Chapel of Souls',address:'R. de Santa Catarina 428, 4000-444 Porto',pid:'ChIJX55xrvpkJA0RtYd3oxxfEhE',photo:'Capela das Almas (Porto).jpg'},
+  {id:'jeronimos',grp:'sight',emoji:'⛪',name:'Jerónimos Monastery',when:'Jun 23, 10 AM · guided tour',address:'Praça do Império, 1400-206 Lisboa',pid:'ChIJS5zCw0LLHg0R7euWjjRddYc',photo:'Manueline exterior of the Jerónimos Monastery in Lisbon.jpg'},
+  {id:'belem',grp:'sight',emoji:'🗼',name:'Belém Tower',when:'Jun 23 · verify if open (renovation)',address:'Av. Brasília, 1400-038 Lisboa',pid:'ChIJS5zCw0LLHg0RP1FSz63cAjA',photo:'Belem Tower, Lisbon (8038548360).jpg'},
+  {id:'castle',grp:'sight',emoji:'🏰',name:'São Jorge Castle',when:'Jun 24 · peacocks & city views',address:'R. de Santa Cruz do Castelo, 1100-129 Lisboa',pid:'ChIJm8MOtHc0GQ0R1zPkmUFwwLQ',photo:'Castelo de São Jorge, Lisboa 22.jpg'},
+  {id:'carmo',grp:'sight',emoji:'⛪',name:'Carmo Convent',when:'Jun 24 · roofless gothic arches',address:'Largo do Carmo, 1200-092 Lisboa',pid:'ChIJP8YuN380GQ0R7yzgkmX11zI',photo:'Carmo Convent (35090212233).jpg'},
+  {id:'tile',grp:'sight',emoji:'🔷',name:'National Tile Museum',when:'Jun 25 morning · walk-in',address:'R. Me. Deus 4, 1900-312 Lisboa',pid:'ChIJX6FT2ugzGQ0RKLxFhkpvHbM',photo:'Museu Nacional do Azulejo Lisboa 03.jpg'},
+
+  {id:'seiva',grp:'dine',emoji:'🌿',name:'Seiva',when:'Jun 19, 1:30 PM · ~15–20 min N of Foz',address:'R. Sarmento Pimentel 63, 4450-790 Leça da Palmeira',pid:'ChIJgyC1o3RpJA0R5g_-nw_yMwo',
+    info:[['When','Fri Jun 19 · 1:30 PM · 2 people'],['Menu','Menu de 6 (almoço) · €65 pp'],['On file','“We are coming on our honeymoon!”']]},
+  {id:'encanto',grp:'dine',emoji:'🍽️',name:'Encanto',when:'Jun 25, 8 PM · José Avillez',address:'Largo de São Carlos 10, 1200-410 Lisboa',pid:'ChIJ-7dkqCk1GQ0RkfmRBwE4CTw',
+    info:[['When','Thu Jun 25 · 8:00 PM · 2 guests'],['Under','Ethan Jones'],['Phone','+351 211 626 310']]},
+
+  {id:'sail',grp:'exp',emoji:'⛵',name:'Douro Sunset Sail',when:'Jun 20, 8 PM · The Yachtsman',address:'Meet: R. da Praia 430, 4400-554 Vila Nova de Gaia',
+    info:[['When','Sat Jun 20 · 8:00 PM'],['Type','Private evening sail (tip incl.)'],['Total','$172']]},
+];
+const placeById = id => PLACES.find(p=>p.id===id);
+const GRAD = {travel:'linear-gradient(135deg,#26365f,#3a6ea5)',stay:'linear-gradient(135deg,#1f3d76,#3a6ea5)',sight:'linear-gradient(135deg,#b9542f,#d9a441)',dine:'linear-gradient(135deg,#2f8f6b,#7cc59c)',exp:'linear-gradient(135deg,#2b528f,#5f93c4)'};
+const GRPLABEL = {travel:'Travel',stay:'Stay',sight:'Visit',dine:'Dining',exp:'Experience'};
+
+const DAYS = [
+  {dow:'Wed',dn:'18',city:'Porto — Foz do Douro 🛬',lodge:'Foz Airbnb',plan:'Land at OPO, cab through Foz with the Atlantic out the window, settle in. Salt air, slow walk, first neighborhood dinner.',booked:'Dinner: Amélia Foz / Camélia / Nhac Nhac (no reservation)',bi:'🍽️',place:'airbnb'},
+  {dow:'Thu',dn:'19',city:'Porto — Foz 🏖️',lodge:'Foz Airbnb',plan:'Slow morning at Praia do Ourigo; coffee + pastries from Mercado da Foz. Long walk down the Pérgola da Foz before lunch.',booked:'1:30 PM — Seiva: 6-course plant-based tasting (booked)',bi:'🌿',place:'seiva'},
+  {dow:'Fri',dn:'20',city:'Porto — Old City ⛵',lodge:'Foz Airbnb',plan:'Walk the old city: São Bento Station (20,000 azulejos), Torre dos Clérigos (240 steps), Capela das Almas (cobalt-blue Chapel of Souls).',booked:'8:00 PM — Private Douro sunset sail (booked)',bi:'⛵',place:'saobento'},
+  {dow:'Sat',dn:'21',city:'Porto 📚',lodge:'Foz Airbnb',plan:'Livraria Lello early (carved wood, crimson staircase). Then a Porto coffee crawl + anything missed in the old city. Coffee: Época Porto.',booked:'Livraria Lello — buy ticket ~1 week ahead (by ~Jun 14)',bi:'📚',place:'lello'},
+  {dow:'Sun',dn:'22',city:'Porto → Lisbon 🚆',lodge:'The Verse Lisbon',plan:'Afternoon Intercidades train, 1st Class, ~3h15. Check into The Verse. Easy first Lisbon evening.',booked:'2:45 PM — Train to Lisboa Santa Apolónia (IC722, Coach 11/Seat 34). Dinner: Organi Chiado / daTerra',bi:'🚆',place:'verse'},
+  {dow:'Mon',dn:'23',city:'Lisbon — Belém 🗼',lodge:'The Verse Lisbon',plan:'Belém morning: Jerónimos guided tour, Belém Tower (short walk from the monastery), pastéis de nata where they were born.',booked:'10:00 AM — Jerónimos Monastery guided tour + pastéis + Belém (booked)',bi:'🗼',place:'jeronimos'},
+  {dow:'Tue',dn:'24',city:'Lisbon — Alfama & Chiado 🏰',lodge:'The Verse Lisbon',plan:'São Jorge Castle (11 centuries of stone, peacocks). Carmo Convent (roofless since the 1755 quake, gothic arches open to the sky).',booked:'São Jorge Castle + Carmo Convent — book both a few days ahead',bi:'🏰',place:'castle'},
+  {dow:'Wed',dn:'25',city:'Lisbon 🍽️',lodge:'The Verse Lisbon',plan:'Morning: National Tile Museum (Museu Nacional do Azulejo), trams, Alfama wandering.',booked:'8:00 PM — Encanto: José Avillez plant-based tasting, Chiado (booked)',bi:'🍽️',place:'tile'},
+  {dow:'Thu',dn:'26',city:'Lisbon → Porto ✨',lodge:'Torel Saboaria',plan:'Afternoon Intercidades train back to Porto, 1st Class. Check into Torel Saboaria — quiet, lush. Farewell night.',booked:'3:30 PM — Train to Porto Campanhã (IC523, Coach 11/Seat 25)',bi:'🚆',place:'torel'},
+  {dow:'Fri',dn:'27',city:'Porto → Home 👋',lodge:'—',plan:'Slow morning at Torel, one final pastel de nata. OPO → home, hand in hand.',booked:'11:20 — Flight OPO → BNA (Air Canada, conf AN4LA8)',bi:'✈️',place:null},
+];
+
+const BOOKINGS = [
+  {item:'Train Porto ↔ Lisbon (round trip)',when:'Jun 22 & 26',status:'BOOKED',notes:'Intercidades 1st Cl. Out IC722 14:45 (C11/S34); Ret IC523 15:30 (C11/S25). Tracker shows €50, budget estimated $120 — worth a quick double-check.',cost:'€50'},
+  {item:'Seiva tasting — Porto',when:'Jun 19, 1:30 PM',status:'BOOKED',notes:'Menu de 6 (almoço), €65 pp · in Leça da Palmeira · honeymoon note on file',cost:'€130'},
+  {item:'Douro sunset sail',when:'Jun 20, 8:00 PM',status:'BOOKED',notes:'Private evening sail (incl. tip). Meet at R. da Praia 430, Gaia.',cost:'$172'},
+  {item:'Livraria Lello',when:'Jun 21 (early)',status:'TO BOOK',notes:'Buy ticket ~1 week ahead',deadline:'by ~Jun 14',cost:'€29'},
+  {item:'Jerónimos Monastery (guided + Belém + pastéis)',when:'Jun 23, 10:00 AM',status:'BOOKED',notes:'Guided tour incl. Belém Tower walk',cost:'€117.46'},
+  {item:'São Jorge Castle',when:'Jun 24',status:'TO BOOK',notes:'Entry €26.09; +guided €49.84',deadline:'book a few days ahead',cost:'€26–50'},
+  {item:'Carmo Convent',when:'Jun 24',status:'TO BOOK',notes:'Gothic arches open to the sky',deadline:'book a few days ahead',cost:'€12'},
+  {item:'Encanto tasting — Lisbon',when:'Jun 25, 8:00 PM',status:'BOOKED',notes:'José Avillez plant-based',cost:'€370'},
+  {item:'National Tile Museum',when:'Jun 25 (morning)',status:'Walk-in',notes:'No advance booking needed',cost:'~€8'},
+];
+
+const MEALS = [
+  {m:'Breakfast / Coffee', c:'$10–15', ex:'Two cappuccinos + pastries at a specialty café (Época Porto, Comoba Lisbon)'},
+  {m:'Lunch / Brunch', c:'$25–35', ex:'Two vegetarian meals + drinks (daTerra buffet, AO 26)'},
+  {m:'Afternoon snack', c:'~$10', ex:'Extra coffee, smoothie, or pastel de nata stop'},
+  {m:'Dinner (casual–nice)', c:'$40–45', ex:'Sit-down vegetarian dinner + dessert (Kind Kitchen, The Food Temple)'},
+];
+
+const DAY_OPTS = DAYS.map(d=>`${d.dow} Jun ${d.dn}`).concat(['Before trip','Other']);
+
+let settings = {totalBudget:9500, shoppingBudget:863.35};
+let expenses = [];
+let curCur = 'EUR', curCat = 'Food & Coffee';
+const SKEY='honeymoon:settings', EKEY='honeymoon:expenses';
+
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){ console.error(e); } }
+async function loadData(){
+  const s=lsGet(SKEY); if(s){ try{ settings=Object.assign(settings,JSON.parse(s)); }catch(e){} }
+  const ex=lsGet(EKEY); if(ex){ try{ expenses=JSON.parse(ex)||[]; }catch(e){} }
+}
+async function saveExpenses(){ lsSet(EKEY, JSON.stringify(expenses)); }
+async function saveSettings(){ lsSet(SKEY, JSON.stringify(settings)); }
+
+const fmt = n => '$'+Math.round(n).toLocaleString('en-US');
+const fmt2 = n => '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const $ = id => document.getElementById(id);
+const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function commonsUrl(file){ return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=820'; }
+function mapsUrl(p){
+  if(p.website) return p.website;
+  const base='https://www.google.com/maps/search/?api=1&query=';
+  if(p.pid) return base+encodeURIComponent(p.name+' '+(p.address||''))+'&query_place_id='+p.pid;
+  return base+encodeURIComponent((p.address||p.name).replace(/^Meet:\s*/,''));
+}
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+
+function loggedTotal(){ return expenses.reduce((s,e)=>s+e.amt,0); }
+function catTotal(k){ return expenses.filter(e=>e.cat===k).reduce((s,e)=>s+e.amt,0); }
+function shopSpent(){ return catTotal('Shopping'); }
+
+function renderWallet(){
+  const sBud=settings.shoppingBudget, sSp=shopSpent(), sRem=sBud-sSp;
+  $('shopBal').textContent=(sRem<0?'-$':'$')+Math.abs(Math.round(sRem)).toLocaleString();
+  $('shopSpent').textContent=fmt(sSp)+' spent';
+  $('shopTot').textContent='of '+fmt(sBud);
+  $('shopBar').style.width=(sBud>0?Math.min(100,(sSp/sBud)*100):0)+'%';
+  const wc=$('walletCard');
+  if(sRem<0){wc.classList.add('overspent');$('shopSub').textContent='Over your shopping buffer by '+fmt(-sRem);}
+  else{wc.classList.remove('overspent');$('shopSub').textContent=fmt(sRem)+' left for souvenirs & extras';}
+
+  const logged=loggedTotal(), spent=PREPAID_TOTAL+logged, avail=settings.totalBudget-spent;
+  $('stPrepaid').textContent=fmt(PREPAID_TOTAL);
+  $('stLogged').textContent=fmt(logged);
+  $('stAvail').textContent=(avail<0?'-$':'$')+Math.abs(Math.round(avail)).toLocaleString();
+  $('stSpent').textContent=fmt(spent);
+  $('budgetNote').textContent='Total ceiling of '+fmt(settings.totalBudget);
+  const tpct=settings.totalBudget>0?Math.min(100,(spent/settings.totalBudget)*100):0;
+  $('totBar').style.width=tpct+'%';
+  $('totBar').style.background=avail<0?'linear-gradient(90deg,#e08a6f,#c0492f)':'linear-gradient(90deg,var(--cobalt),var(--azul))';
+  $('totLeft').textContent=fmt(spent)+' of '+fmt(settings.totalBudget);
+  $('totPct').textContent=Math.round(tpct)+'%';
+
+  const maxc=Math.max(1,...CATS.map(c=>catTotal(c.key)));
+  $('catBars').innerHTML=CATS.map(c=>{const v=catTotal(c.key);
+    return `<div class="catbar"><div class="top"><span>${c.emoji} ${c.key}</span><span class="r">${fmt2(v)}</span></div>
+      <div class="track"><i style="width:${(v/maxc)*100}%;background:${c.color}"></i></div></div>`;}).join('');
+}
+
+function renderPrepaid(){
+  $('prepaidList').innerHTML=PREPAID.map(p=>`<div class="rowline"><div class="nm">${p.name}${p.sub?`<small>${p.sub}</small>`:''}</div><div class="amt">${fmt2(p.amt)}</div></div>`).join('')
+    +`<div class="rowline" style="border-top:2px solid var(--line)"><div class="nm" style="font-weight:700">Total prepaid</div><div class="amt" style="color:var(--cobalt)">${fmt2(PREPAID_TOTAL)}</div></div>`;
+}
+
+function renderChips(){
+  $('catChips').innerHTML=CATS.map(c=>`<button class="chip-sel ${c.key==='Shopping'?'shop':''} ${c.key===curCat?'on':''}" data-cat="${c.key}">${c.emoji} ${c.key}</button>`).join('');
+  document.querySelectorAll('#catChips .chip-sel').forEach(b=>b.onclick=()=>{curCat=b.dataset.cat;renderChips();});
+}
+function renderDayOpts(){ $('inDay').innerHTML=DAY_OPTS.map(d=>`<option value="${d}">${d}</option>`).join(''); }
+
+function renderExpenses(){
+  if(expenses.length===0){
+    $('expList').innerHTML=`<div class="empty"><div class="big">🧾</div>No expenses yet.<br>Log your first pastel de nata above.</div>`;
+    $('logSummary').textContent='Nothing logged yet'; return;
+  }
+  $('logSummary').textContent=`${expenses.length} ${expenses.length===1?'expense':'expenses'} · ${fmt2(loggedTotal())} logged`;
+  const order={}; DAY_OPTS.forEach((d,i)=>order[d]=i);
+  const groups={}; expenses.forEach(e=>{(groups[e.day]=groups[e.day]||[]).push(e);});
+  const keys=Object.keys(groups).sort((a,b)=>(order[a]??99)-(order[b]??99));
+  $('expList').innerHTML=keys.map(day=>{
+    const items=groups[day].slice().sort((a,b)=>b.ts-a.ts);
+    const dayTot=items.reduce((s,e)=>s+e.amt,0);
+    const rows=items.map(e=>{const m=catMeta(e.cat);
+      const eur=e.cur==='EUR'?`€${e.orig.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`:'';
+      return `<div class="exp"><div class="dot" style="background:${m.color}22">${m.emoji}</div>
+        <div class="mid"><div class="c">${e.cat}</div><div class="n">${esc(e.note)||'—'}</div></div>
+        <div class="ramt">${fmt2(e.amt)}${eur?`<small>${eur}</small>`:''}</div>
+        <button class="del" data-id="${e.id}">×</button></div>`;}).join('');
+    return `<div class="daygroup"><div class="dlabel">${day}<span>${fmt2(dayTot)}</span></div>${rows}</div>`;}).join('');
+  document.querySelectorAll('#expList .del').forEach(b=>b.onclick=async()=>{
+    expenses=expenses.filter(e=>e.id!==b.dataset.id); await saveExpenses(); renderExpenses(); renderWallet(); toast('Expense removed');});
+}
+
+function renderDays(){
+  $('dayList').innerHTML=DAYS.map((d,i)=>{
+    const p=d.place?placeById(d.place):null;
+    const ml=p?`<a class="maplink" href="${mapsUrl(p)}" target="_blank" rel="noopener">${PIN} ${esc(p.name)} — Open in Maps</a>`:'';
+    return `<div class="day" data-i="${i}">
+      <div class="dhead">
+        <div class="dt"><div class="dow">${d.dow}</div><div class="dn">${d.dn}</div></div>
+        <div class="dmid"><div class="city">${d.city}</div><div class="lodge">🛏 ${d.lodge}</div></div>
+        <svg class="caret" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <div class="body"><div class="inner">
+        <div class="plan">${d.plan}</div>
+        <div class="booked"><span class="bi">${d.bi}</span><span>${d.booked}</span></div>
+        ${ml}
+      </div></div></div>`;}).join('');
+  document.querySelectorAll('#dayList .day').forEach(el=>{el.querySelector('.dhead').onclick=()=>el.classList.toggle('open');});
+}
+
+function renderTracker(){
+  $('trackList').innerHTML=BOOKINGS.map(b=>{
+    const urgent=b.status==='TO BOOK';
+    const badge=b.status==='BOOKED'?'<span class="badge b-booked">Booked</span>':b.status==='TO BOOK'?'<span class="badge b-tobook">To book</span>':'<span class="badge b-walk">Walk-in</span>';
+    return `<div class="trk ${urgent?'urgent':''}"><div class="l1"><span class="it">${esc(b.item)}</span>${badge}</div>
+      <div class="meta">${esc(b.when)} · ${esc(b.notes)}</div>
+      <div class="l3"><span>${b.deadline?`<span class="dl">⏰ ${esc(b.deadline)}</span>`:'&nbsp;'}</span><span class="cost">${esc(b.cost)}</span></div></div>`;}).join('');
+}
+function renderMeals(){
+  $('mealList').innerHTML=MEALS.map(m=>`<div class="rowline"><div class="nm">${m.m}<small>${m.ex}</small></div><div class="amt">${m.c}</div></div>`).join('');
+}
+
+function placeCard(p){
+  const img=p.photo?`<img src="${commonsUrl(p.photo)}" alt="" loading="lazy" onerror="this.style.display='none'">`:'';
+  const photo=`<div class="pphoto ${p.nomap?'flat':''}" style="background:${GRAD[p.grp]}">
+      <span class="pemoji">${p.emoji}</span>${img}
+      <div class="glow"></div><div class="ptag">${GRPLABEL[p.grp]}</div></div>`;
+  const head=p.nomap?photo:`<a href="${mapsUrl(p)}" target="_blank" rel="noopener">${photo}</a>`;
+  const conf=p.conf?`<div class="iconf"><small>Conf</small> ${esc(p.conf)}</div>`:'';
+  const rows=p.info?p.info.map(r=>`<div class="irow"><span class="ik">${esc(r[0])}</span><span class="iv">${esc(r[1])}</span></div>`).join(''):'';
+  const infoBlk=(conf||rows)?`<div class="pinfo">${conf}${rows}</div>`:'';
+  const addr=p.address?`<div class="paddr">${PIN}<span>${esc(p.address)}</span></div>`:'';
+  const maps=p.nomap?'':`<a class="pmaps" href="${mapsUrl(p)}" target="_blank" rel="noopener">Open in Google Maps ${ARR}</a>`;
+  return `<div class="pcard">${head}
+    <div class="pbody">
+      <div class="pname">${esc(p.name)}</div>
+      <div class="pwhen">${esc(p.when||'')}</div>
+      ${addr}${infoBlk}${maps}
+    </div></div>`;
+}
+function renderPlaces(){
+  const byGrp=g=>PLACES.filter(p=>p.grp===g).map(placeCard).join('');
+  $('travelList').innerHTML=byGrp('travel');
+  $('staysList').innerHTML=byGrp('stay');
+  $('sightsList').innerHTML=byGrp('sight');
+  $('dineList').innerHTML=byGrp('dine');
+  $('expList2').innerHTML=byGrp('exp');
+}
+
+function updateConv(){
+  const v=parseFloat($('inAmt').value);
+  if(isNaN(v)||v<=0){$('convNote').textContent='';return;}
+  $('convNote').textContent=curCur==='EUR'?`≈ ${fmt2(v*FX)} (at €1 = $${FX})`:`≈ €${(v/FX).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+}
+async function addExpense(){
+  const raw=parseFloat($('inAmt').value);
+  if(isNaN(raw)||raw<=0){toast('Enter an amount first');return;}
+  const usd=curCur==='EUR'?raw*FX:raw;
+  expenses.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),amt:Math.round(usd*100)/100,orig:raw,cur:curCur,cat:curCat,day:$('inDay').value,note:$('inNote').value.trim(),ts:Date.now()});
+  await saveExpenses();
+  $('inAmt').value='';$('inNote').value='';$('convNote').textContent='';
+  renderExpenses(); renderWallet();
+  toast(curCat==='Shopping'?'🛍️ Added to shopping account':'Expense logged');
+}
+
+function showTab(t){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  $('view-'+t).classList.add('active');
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+let toastTimer;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800);}
+
+async function init(){
+  await loadData();
+  renderPrepaid(); renderChips(); renderDayOpts(); renderExpenses();
+  renderDays(); renderTracker(); renderMeals(); renderPlaces(); renderWallet();
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+  document.querySelectorAll('.curtoggle button').forEach(b=>b.onclick=()=>{
+    curCur=b.dataset.cur;
+    document.querySelectorAll('.curtoggle button').forEach(x=>x.classList.toggle('on',x.dataset.cur===curCur));
+    updateConv();});
+  $('inAmt').oninput=updateConv;
+  $('addBtn').onclick=addExpense;
+  $('editToggle').onclick=()=>{const box=$('editBox');box.classList.toggle('show');$('inTotal').value=settings.totalBudget;$('inShop').value=settings.shoppingBudget;};
+  $('saveBudgets').onclick=async()=>{const t=parseFloat($('inTotal').value),s=parseFloat($('inShop').value);
+    if(!isNaN(t)&&t>0)settings.totalBudget=t; if(!isNaN(s)&&s>=0)settings.shoppingBudget=s;
+    await saveSettings(); $('editBox').classList.remove('show'); renderWallet(); toast('Budgets updated');};
+}
+init();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
